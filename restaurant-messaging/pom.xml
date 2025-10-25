@@ -14,7 +14,7 @@
 
     <artifactId>restaurant-messaging</artifactId>
     <packaging>jar</packaging>
-    <name>order-messaging</name>
+    <name>restaurant-messaging</name>
 
     <dependencies>
         <!-- Domain + Application -->

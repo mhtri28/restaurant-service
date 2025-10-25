@@ -14,7 +14,7 @@
 
     <artifactId>restaurant-dataaccess</artifactId>
     <packaging>jar</packaging>
-    <name>order-dataaccess</name>
+    <name>restaurant-dataaccess</name>
 
     <dependencies>
         <!-- Domain + Application dependencies -->
