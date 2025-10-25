@@ -6,7 +6,7 @@
   </component>
   <component name="DBNavigator.Project.DataEditorManager">
     <record-view-column-sorting-type value="BY_INDEX" />
-    <value-preview-text-wrapping value="true" />
+    <value-preview-text-wrapping value="false" />
     <value-preview-pinned value="false" />
   </component>
   <component name="DBNavigator.Project.DatabaseAssistantManager">
@@ -34,6 +34,7 @@
   </component>
   <component name="DBNavigator.Project.DatabaseSessionManager">
     <connection id="fa0b26ba-aaac-4974-b9ad-4fa15c44fa37" />
+    <connection id="93c03956-7031-4834-8146-c6a0ecffef2f" />
   </component>
   <component name="DBNavigator.Project.DatasetFilterManager">
     <filter-actions connection-id="fa0b26ba-aaac-4974-b9ad-4fa15c44fa37" dataset="order.flyway_schema_history" active-filter-id="" />
