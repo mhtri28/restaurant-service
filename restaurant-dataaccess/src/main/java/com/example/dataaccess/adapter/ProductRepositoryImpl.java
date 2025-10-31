@@ -40,4 +40,32 @@ public class ProductRepositoryImpl implements ProductRepository {
 
         return mapper.toDTO(saved);
     }
+
+    @Override
+    public List<ProductInfo> findByRestaurantId(UUID restaurantId) {
+        return jpaRepository.findAll()
+                .stream()
+                .filter(p -> p.getRestaurantId().equals(restaurantId))
+                .map(mapper::toDTO)
+                .toList();
+    }
+
+
+    @Transactional
+    @Override
+    public ProductInfo createProduct(UUID restaurantId, ProductInfo product) {
+        // Tạo entity mới từ ProductInfo
+        RestaurantProductEntity entity = new RestaurantProductEntity();
+        entity.setId(product.id());
+        entity.setRestaurantId(restaurantId);
+        entity.setName(product.name());
+        entity.setPrice(product.price());
+        entity.setStock(product.stock());
+        entity.setAvailable(true); // Mặc định available = true
+
+        // Save vào database
+        RestaurantProductEntity saved = jpaRepository.save(entity);
+
+        return mapper.toDTO(saved);
+    }
 }

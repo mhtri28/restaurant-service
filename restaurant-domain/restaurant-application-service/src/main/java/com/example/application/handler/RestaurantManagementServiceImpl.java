@@ -26,7 +26,6 @@ public class RestaurantManagementServiceImpl implements RestaurantManagementServ
     public Restaurant createRestaurant(CreateRestaurantCommand command) {
         log.info("Creating new restaurant: {}", command.name());
 
-        // Tạo Restaurant entity
         Restaurant restaurant = new Restaurant(
                 new RestaurantId(UUID.randomUUID()),
                 command.name(),
