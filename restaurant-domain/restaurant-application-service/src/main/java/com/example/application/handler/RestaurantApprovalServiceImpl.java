@@ -9,34 +9,25 @@ import com.example.domain.entity.Restaurant;
 import com.example.domain.entity.RestaurantApproval;
 import com.example.domain.valueobject.OrderId;
 import com.example.domain.valueobject.RestaurantId;
-import lombok.RequiredArgsConstructor;
-import lombok.extern.slf4j.Slf4j;
-
-import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
-/**
- * Application Service that validates orders for restaurant approval
- * Clean Architecture: This is in the application layer and contains use case logic
- */
-@Slf4j
-@Service
-@RequiredArgsConstructor
+
 public class RestaurantApprovalServiceImpl implements RestaurantApprovalService {
 
     private final RestaurantRepository restaurantRepo;
     private final RestaurantApprovalRepository approvalRepo;
 
+    public RestaurantApprovalServiceImpl(RestaurantRepository restaurantRepo, RestaurantApprovalRepository approvalRepo) {
+        this.restaurantRepo = restaurantRepo;
+        this.approvalRepo = approvalRepo;
+    }
+
     @Override
     public RestaurantApprovalResponse validateOrder(ValidateOrderCommand cmd) {
-
-        log.info("Starting order validation - OrderId: {}, RestaurantId: {}",
-                 cmd.orderId(), cmd.restaurantId());
 
         // 1️⃣ Fetch restaurant from repository
         Restaurant restaurant = restaurantRepo.findById(new RestaurantId(cmd.restaurantId()))
@@ -68,7 +59,6 @@ public class RestaurantApprovalServiceImpl implements RestaurantApprovalService 
             if (!stockReserved) {
                 // Decrease stock thất bại (có thể do race condition)
                 failureMessages.add("Failed to reserve stock - concurrent order conflict or insufficient stock");
-                log.warn("Stock reservation failed for orderId: {}", cmd.orderId());
             }
         }
 
@@ -89,10 +79,6 @@ public class RestaurantApprovalServiceImpl implements RestaurantApprovalService 
 
         // 6️⃣ Persist approval decision
         approvalRepo.save(approval);
-
-        log.info("Order validation completed. OrderId: {}, Status: {}, Messages: {}",
-                 cmd.orderId(), approval.getStatus(), approval.getFailureMessages());
-
         return new RestaurantApprovalResponse(
                 cmd.orderId(),
                 approval.getStatus(),
