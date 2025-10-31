@@ -1,11 +1,13 @@
 package com.example.container.rest;
 
 
+import com.example.application.dtos.command.CreateRestaurantCommand;
 import com.example.application.dtos.command.ValidateOrderCommand;
 import com.example.application.dtos.query.ProductInfo;
 import com.example.application.dtos.response.RestaurantApprovalResponse;
 import com.example.application.ports.input.service.ProductManagementService;
 import com.example.application.ports.input.service.RestaurantApprovalService;
+import com.example.domain.entity.Restaurant;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
@@ -22,6 +24,13 @@ public class RestaurantController {
     private final RestaurantApprovalService restaurantApprovalService;
     private final ProductManagementService productManagementService;
 
+
+    @PostMapping
+    public ResponseEntity<Restaurant> createRestaurant(@RequestBody CreateRestaurantCommand command) {
+        log.info("Creating new restaurant: {}", command.name());
+        Restaurant restaurant = restaurantManagementUseCase.createRestaurant(command);
+        return ResponseEntity.ok(restaurant);
+    }
 
     @PostMapping("/products/{productId}/increase-stock")
     public ResponseEntity<ProductInfo> increaseStock(
