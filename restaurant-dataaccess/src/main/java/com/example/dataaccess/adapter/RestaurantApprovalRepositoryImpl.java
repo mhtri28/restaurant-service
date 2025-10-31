@@ -20,10 +20,9 @@ public class RestaurantApprovalRepositoryImpl implements RestaurantApprovalRepos
 
     @Override
     @Transactional
-    public RestaurantApproval save(RestaurantApproval approval) {
+    public void save(RestaurantApproval approval) {
         RestaurantApprovalEntity e = mapper.toEntity(approval);
         jpa.save(e);
-        return approval;
     }
 }
 
