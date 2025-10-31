@@ -1,0 +1,344 @@
+{
+	"info": {
+		"_postman_id": "restaurant-service-test-collection",
+		"name": "Restaurant Service API",
+		"description": "Test collection for Restaurant Service - Clean Architecture Demo\n\nBase URL: http://localhost:8082",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test"
+					]
+				},
+				"description": "Kiểm tra xem service có chạy không"
+			},
+			"response": []
+		},
+		{
+			"name": "Test Success Case - Order Approved",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test-success",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test-success"
+					]
+				},
+				"description": "Test case: Đơn hàng được APPROVED\n\n- Restaurant: Gà Rán Một Mình\n- Product: Gà giòn cay (2 phần)\n- Stock: 100 (đủ)\n- Expected: APPROVED ✅"
+			},
+			"response": []
+		},
+		{
+			"name": "Test Failure Case - Insufficient Stock",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test-failure",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test-failure"
+					]
+				},
+				"description": "Test case: Đơn hàng bị REJECTED vì không đủ stock\n\n- Restaurant: Gà Rán Một Mình\n- Product: Gà giòn cay (1000 phần)\n- Stock: 100 (không đủ)\n- Expected: REJECTED ❌"
+			},
+			"response": []
+		},
+		{
+			"name": "Test Not Found Case - Product Not Exist",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test-not-found",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test-not-found"
+					]
+				},
+				"description": "Test case: Sản phẩm không tồn tại\n\n- Restaurant: Gà Rán Một Mình\n- Product: Random UUID (không tồn tại)\n- Expected: REJECTED 🚫"
+			},
+			"response": []
+		},
+		{
+			"name": "Test Custom Approval (Default 2 items)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test-approval?quantity=2",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test-approval"
+					],
+					"query": [
+						{
+							"key": "quantity",
+							"value": "2",
+							"description": "Số lượng sản phẩm (default: 2)"
+						},
+						{
+							"key": "restaurantId",
+							"value": "11111111-1111-1111-1111-111111111111",
+							"description": "ID của nhà hàng",
+							"disabled": true
+						},
+						{
+							"key": "productId",
+							"value": "a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1",
+							"description": "ID của sản phẩm (Gà giòn cay)",
+							"disabled": true
+						},
+						{
+							"key": "orderId",
+							"value": "",
+							"description": "ID đơn hàng (tự động generate nếu để trống)",
+							"disabled": true
+						}
+					]
+				},
+				"description": "Test với số lượng tùy chỉnh\n\nParameters:\n- quantity: Số lượng sản phẩm (default: 2)\n- restaurantId: ID nhà hàng (optional)\n- productId: ID sản phẩm (optional)\n- orderId: ID đơn hàng (optional, auto-generate)"
+			},
+			"response": []
+		},
+		{
+			"name": "Test Custom Approval (5 items)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test-approval?quantity=5",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test-approval"
+					],
+					"query": [
+						{
+							"key": "quantity",
+							"value": "5"
+						}
+					]
+				},
+				"description": "Test đặt 5 phần Gà giòn cay"
+			},
+			"response": []
+		},
+		{
+			"name": "Test Custom Approval (50 items)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test-approval?quantity=50",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test-approval"
+					],
+					"query": [
+						{
+							"key": "quantity",
+							"value": "50"
+						}
+					]
+				},
+				"description": "Test đặt 50 phần (vẫn đủ stock)"
+			},
+			"response": []
+		},
+		{
+			"name": "Test Custom Approval (150 items - Over stock)",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8082/restaurants/test-approval?quantity=150",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"test-approval"
+					],
+					"query": [
+						{
+							"key": "quantity",
+							"value": "150"
+						}
+					]
+				},
+				"description": "Test đặt 150 phần (stock chỉ có 100)\n\nExpected: REJECTED ❌"
+			},
+			"response": []
+		},
+		{
+			"name": "Validate Order - POST with JSON Body",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"restaurantId\": \"11111111-1111-1111-1111-111111111111\",\n  \"orderId\": \"00000000-0000-0000-0000-000000000001\",\n  \"totalPrice\": 118000,\n  \"items\": [\n    {\n      \"productId\": \"a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1\",\n      \"quantity\": 2\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/restaurants/validate-order",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"validate-order"
+					]
+				},
+				"description": "POST endpoint để validate order với custom data\n\nBody example:\n```json\n{\n  \"restaurantId\": \"11111111-1111-1111-1111-111111111111\",\n  \"orderId\": \"00000000-0000-0000-0000-000000000001\",\n  \"totalPrice\": 118000,\n  \"items\": [\n    {\n      \"productId\": \"a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1\",\n      \"quantity\": 2\n    }\n  ]\n}\n```"
+			},
+			"response": []
+		},
+		{
+			"name": "Validate Order - Multiple Products",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"restaurantId\": \"11111111-1111-1111-1111-111111111111\",\n  \"orderId\": \"00000000-0000-0000-0000-000000000002\",\n  \"totalPrice\": 230000,\n  \"items\": [\n    {\n      \"productId\": \"a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1\",\n      \"quantity\": 2\n    },\n    {\n      \"productId\": \"b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2\",\n      \"quantity\": 2\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/restaurants/validate-order",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"validate-order"
+					]
+				},
+				"description": "Test với nhiều sản phẩm trong 1 đơn hàng\n\n- 2x Gà giòn cay (a1a1a1a1...)\n- 2x Gà không cay (b2b2b2b2...)"
+			},
+			"response": []
+		},
+		{
+			"name": "Validate Order - Different Restaurant (Bún Chả)",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"restaurantId\": \"22222222-2222-2222-2222-222222222222\",\n  \"orderId\": \"00000000-0000-0000-0000-000000000003\",\n  \"totalPrice\": 90000,\n  \"items\": [\n    {\n      \"productId\": \"c3c3c3c3-c3c3-c3c3-c3c3-c3c3c3c3c3c3\",\n      \"quantity\": 2\n    }\n  ]\n}"
+				},
+				"url": {
+					"raw": "http://localhost:8082/restaurants/validate-order",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8082",
+					"path": [
+						"restaurants",
+						"validate-order"
+					]
+				},
+				"description": "Test với nhà hàng khác: Bún Chả Đêm Khuya\n\n- Product: Bún chả Hà Nội (c3c3c3c3...)\n- Quantity: 2"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8082",
+			"type": "string"
+		},
+		{
+			"key": "restaurantId_GaRan",
+			"value": "11111111-1111-1111-1111-111111111111",
+			"type": "string"
+		},
+		{
+			"key": "restaurantId_BunCha",
+			"value": "22222222-2222-2222-2222-222222222222",
+			"type": "string"
+		},
+		{
+			"key": "product_GaGionCay",
+			"value": "a1a1a1a1-a1a1-a1a1-a1a1-a1a1a1a1a1a1",
+			"type": "string"
+		},
+		{
+			"key": "product_GaKhongCay",
+			"value": "b2b2b2b2-b2b2-b2b2-b2b2-b2b2b2b2b2b2",
+			"type": "string"
+		},
+		{
+			"key": "product_BunCha",
+			"value": "c3c3c3c3-c3c3-c3c3-c3c3-c3c3c3c3c3c3",
+			"type": "string"
+		}
+	]
+}
+

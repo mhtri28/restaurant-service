@@ -1,0 +1,435 @@
+{
+	"info": {
+		"_postman_id": "restaurant-service-api-collection",
+		"name": "Restaurant Service API (Port 8484)",
+		"description": "Test collection cho Restaurant Service - Clean Architecture\n\nPort: 8484\nDatabase IDs đã map đúng sau migration V3",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "0. Health Check",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8484/restaurants/test",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8484",
+					"path": ["restaurants", "test"]
+				},
+				"description": "Kiểm tra service có chạy không"
+			}
+		},
+		{
+			"name": "Restaurant Management",
+			"item": [
+				{
+					"name": "1. Create New Restaurant",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"99999999-9999-9999-9999-999999999999\",\n  \"name\": \"Pizza Hut Mới\",\n  \"active\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8484/restaurants",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants"]
+						},
+						"description": "Tạo nhà hàng mới\n\nBody:\n- id: UUID của nhà hàng\n- name: Tên nhà hàng\n- active: true/false (nhà hàng có đang hoạt động không)"
+					}
+				},
+				{
+					"name": "2. Get Restaurant Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/99999999-9999-9999-9999-999999999999",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "99999999-9999-9999-9999-999999999999"]
+						},
+						"description": "Lấy thông tin nhà hàng theo ID"
+					}
+				},
+				{
+					"name": "3. Create Product for Restaurant",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa\",\n  \"restaurantId\": \"99999999-9999-9999-9999-999999999999\",\n  \"name\": \"Pizza Hawaiian\",\n  \"price\": 129000,\n  \"stock\": 50,\n  \"available\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8484/restaurants/99999999-9999-9999-9999-999999999999/products",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "99999999-9999-9999-9999-999999999999", "products"]
+						},
+						"description": "Tạo sản phẩm mới cho nhà hàng\n\nBody:\n- id: UUID của sản phẩm\n- restaurantId: ID nhà hàng (phải khớp với path parameter)\n- name: Tên sản phẩm\n- price: Giá (BigDecimal)\n- stock: Số lượng tồn kho (mặc định 100)\n- available: true/false (mặc định true)"
+					}
+				},
+				{
+					"name": "4. Create Product - Gà Rán Example",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"id\": \"bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb\",\n  \"restaurantId\": \"11111111-1111-1111-1111-111111111111\",\n  \"name\": \"Gà giòn phô mai\",\n  \"price\": 69000,\n  \"stock\": 80,\n  \"available\": true\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8484/restaurants/11111111-1111-1111-1111-111111111111/products",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "11111111-1111-1111-1111-111111111111", "products"]
+						},
+						"description": "Tạo sản phẩm mới cho nhà hàng Gà Rán Một Mình\n\nExample: Gà giòn phô mai - 69,000đ - Stock 80"
+					}
+				}
+			]
+		},
+		{
+			"name": "Product Management",
+			"item": [
+				{
+					"name": "1. Get All Products (Gà Rán Một Mình)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/11111111-1111-1111-1111-111111111111/products",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "11111111-1111-1111-1111-111111111111", "products"]
+						},
+						"description": "Xem tất cả sản phẩm của nhà hàng Gà Rán Một Mình"
+					}
+				},
+				{
+					"name": "2. Get All Products (Bún Chả Đêm Khuya)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/22222222-2222-2222-2222-222222222222/products",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "22222222-2222-2222-2222-222222222222", "products"]
+						},
+						"description": "Xem tất cả sản phẩm của nhà hàng Bún Chả Đêm Khuya"
+					}
+				},
+				{
+					"name": "3. Get Product (Gà giòn cay)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/33333333-3333-3333-3333-333333333333",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "33333333-3333-3333-3333-333333333333"]
+						},
+						"description": "Xem chi tiết sản phẩm Gà giòn cay (59,000đ)"
+					}
+				},
+				{
+					"name": "4. Get Product (Gà không cay)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/44444444-4444-4444-4444-444444444444",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "44444444-4444-4444-4444-444444444444"]
+						},
+						"description": "Xem chi tiết sản phẩm Gà không cay (56,000đ)"
+					}
+				},
+				{
+					"name": "5. Get Product (Bún chả Hà Nội)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/55555555-5555-5555-5555-555555555555",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "55555555-5555-5555-5555-555555555555"]
+						},
+						"description": "Xem chi tiết sản phẩm Bún chả Hà Nội (45,000đ)"
+					}
+				},
+				{
+					"name": "6. Increase Stock (Gà giòn cay +50)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/33333333-3333-3333-3333-333333333333/increase-stock?quantity=50",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "33333333-3333-3333-3333-333333333333", "increase-stock"],
+							"query": [{"key": "quantity", "value": "50"}]
+						},
+						"description": "Tăng stock của Gà giòn cay lên 50"
+					}
+				},
+				{
+					"name": "7. Decrease Stock (Gà giòn cay -10)",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/33333333-3333-3333-3333-333333333333/decrease-stock?quantity=10",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "33333333-3333-3333-3333-333333333333", "decrease-stock"],
+							"query": [{"key": "quantity", "value": "10"}]
+						},
+						"description": "Giảm stock của Gà giòn cay xuống 10"
+					}
+				},
+				{
+					"name": "8. Set Stock to 100 (Reset)",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/33333333-3333-3333-3333-333333333333/stock?value=100",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "33333333-3333-3333-3333-333333333333", "stock"],
+							"query": [{"key": "value", "value": "100"}]
+						},
+						"description": "Reset stock về 100"
+					}
+				}
+			]
+		},
+		{
+			"name": "Order Approval Tests",
+			"item": [
+				{
+					"name": "1. Test Success - Order APPROVED",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/test-success",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "test-success"]
+						},
+						"description": "Test case thành công:\n- 2x Gà giòn cay\n- Stock đủ (100)\n- Expected: APPROVED ✅"
+					}
+				},
+				{
+					"name": "2. Test Failure - Insufficient Stock",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/test-failure",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "test-failure"]
+						},
+						"description": "Test case thất bại:\n- 1000x Gà giòn cay\n- Stock chỉ có 100\n- Expected: REJECTED ❌"
+					}
+				},
+				{
+					"name": "3. Test Not Found - Product Not Exist",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/test-not-found",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "test-not-found"]
+						},
+						"description": "Test case sản phẩm không tồn tại:\n- Random product ID\n- Expected: REJECTED 🚫"
+					}
+				},
+				{
+					"name": "4. Validate Order (Custom JSON)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"restaurantId\": \"11111111-1111-1111-1111-111111111111\",\n  \"orderId\": \"00000000-0000-0000-0000-000000000001\",\n  \"totalPrice\": 118000,\n  \"items\": [\n    {\n      \"productId\": \"33333333-3333-3333-3333-333333333333\",\n      \"quantity\": 2\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8484/restaurants/validate-order",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "validate-order"]
+						},
+						"description": "Validate order với custom data:\n- 2x Gà giòn cay (59,000đ x 2 = 118,000đ)"
+					}
+				},
+				{
+					"name": "5. Validate Order (Multiple Products)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"restaurantId\": \"11111111-1111-1111-1111-111111111111\",\n  \"orderId\": \"00000000-0000-0000-0000-000000000002\",\n  \"totalPrice\": 230000,\n  \"items\": [\n    {\n      \"productId\": \"33333333-3333-3333-3333-333333333333\",\n      \"quantity\": 2\n    },\n    {\n      \"productId\": \"44444444-4444-4444-4444-444444444444\",\n      \"quantity\": 2\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8484/restaurants/validate-order",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "validate-order"]
+						},
+						"description": "Validate order với nhiều sản phẩm:\n- 2x Gà giòn cay (59,000đ)\n- 2x Gà không cay (56,000đ)\n- Total: 230,000đ"
+					}
+				},
+				{
+					"name": "6. Validate Order (Bún Chả)",
+					"request": {
+						"method": "POST",
+						"header": [{"key": "Content-Type", "value": "application/json"}],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"restaurantId\": \"22222222-2222-2222-2222-222222222222\",\n  \"orderId\": \"00000000-0000-0000-0000-000000000003\",\n  \"totalPrice\": 135000,\n  \"items\": [\n    {\n      \"productId\": \"55555555-5555-5555-5555-555555555555\",\n      \"quantity\": 3\n    }\n  ]\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8484/restaurants/validate-order",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "validate-order"]
+						},
+						"description": "Validate order tại nhà hàng khác:\n- 3x Bún chả Hà Nội (45,000đ x 3 = 135,000đ)"
+					}
+				}
+			]
+		},
+		{
+			"name": "Test Scenarios (Full Flow)",
+			"item": [
+				{
+					"name": "Scenario 1: Get Product Info",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/33333333-3333-3333-3333-333333333333",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "33333333-3333-3333-3333-333333333333"]
+						},
+						"description": "Bước 1: Xem stock hiện tại của Gà giòn cay"
+					}
+				},
+				{
+					"name": "Scenario 2: Order Success",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/test-success",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "test-success"]
+						},
+						"description": "Bước 2: Đặt 2 phần Gà giòn cay (đủ stock) → APPROVED"
+					}
+				},
+				{
+					"name": "Scenario 3: Check Stock After Order",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/33333333-3333-3333-3333-333333333333",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "33333333-3333-3333-3333-333333333333"]
+						},
+						"description": "Bước 3: Kiểm tra stock đã giảm xuống chưa (100 → 98)"
+					}
+				},
+				{
+					"name": "Scenario 4: Reset Stock to 100",
+					"request": {
+						"method": "PUT",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8484/restaurants/products/33333333-3333-3333-3333-333333333333/stock?value=100",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8484",
+							"path": ["restaurants", "products", "33333333-3333-3333-3333-333333333333", "stock"],
+							"query": [{"key": "value", "value": "100"}]
+						},
+						"description": "Bước 4: Reset stock về 100 để test lại"
+					}
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8484",
+			"type": "string"
+		},
+		{
+			"key": "restaurant_GaRan",
+			"value": "11111111-1111-1111-1111-111111111111",
+			"type": "string"
+		},
+		{
+			"key": "restaurant_BunCha",
+			"value": "22222222-2222-2222-2222-222222222222",
+			"type": "string"
+		},
+		{
+			"key": "product_GaGionCay",
+			"value": "33333333-3333-3333-3333-333333333333",
+			"type": "string"
+		},
+		{
+			"key": "product_GaKhongCay",
+			"value": "44444444-4444-4444-4444-444444444444",
+			"type": "string"
+		},
+		{
+			"key": "product_BunCha",
+			"value": "55555555-5555-5555-5555-555555555555",
+			"type": "string"
+		}
+	]
+}
