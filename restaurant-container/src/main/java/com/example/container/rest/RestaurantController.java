@@ -7,6 +7,7 @@ import com.example.application.dtos.query.ProductInfo;
 import com.example.application.dtos.response.RestaurantApprovalResponse;
 import com.example.application.ports.input.service.ProductManagementService;
 import com.example.application.ports.input.service.RestaurantApprovalService;
+import com.example.application.ports.input.service.RestaurantManagementService;
 import com.example.domain.entity.Restaurant;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -23,12 +24,13 @@ public class RestaurantController {
 
     private final RestaurantApprovalService restaurantApprovalService;
     private final ProductManagementService productManagementService;
+    private final RestaurantManagementService restaurantManagementService;
 
 
     @PostMapping
     public ResponseEntity<Restaurant> createRestaurant(@RequestBody CreateRestaurantCommand command) {
         log.info("Creating new restaurant: {}", command.name());
-        Restaurant restaurant = restaurantManagementUseCase.createRestaurant(command);
+        Restaurant restaurant = restaurantManagementService.createRestaurant(command);
         return ResponseEntity.ok(restaurant);
     }
 
