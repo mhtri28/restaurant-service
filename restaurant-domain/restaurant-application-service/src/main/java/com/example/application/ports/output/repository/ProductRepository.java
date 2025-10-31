@@ -14,8 +14,6 @@ public interface ProductRepository {
 
 
     Optional<ProductInfo> findById(UUID productId);
-    ProductInfo updateStock(UUID productId, int newStock);
-    List<ProductInfo> findByRestaurantId(UUID restaurantId);
-    ProductInfo createProduct(UUID restaurantId, ProductInfo product);
 
+    ProductInfo updateStock(UUID productId, int newStock);
 }

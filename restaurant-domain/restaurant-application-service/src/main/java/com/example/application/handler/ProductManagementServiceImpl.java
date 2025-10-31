@@ -1,6 +1,5 @@
 package com.example.application.handler;
 
-import com.example.application.dtos.command.CreateProductCommand;
 import com.example.application.dtos.query.ProductInfo;
 import com.example.application.ports.input.service.ProductManagementService;
 import com.example.application.ports.output.repository.ProductRepository;
@@ -9,8 +8,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 @Slf4j
@@ -71,37 +68,5 @@ public class ProductManagementServiceImpl implements ProductManagementService {
                  productId, product.stock(), updated.stock());
 
         return updated;
-    }
-
-    @Override
-    public List<ProductInfo> getProductsByRestaurant(UUID restaurantId) {
-        log.info("Getting products for restaurant: {}", restaurantId);
-        return productRepository.findByRestaurantId(restaurantId);
-    }
-
-    @Override
-    public Optional<ProductInfo> getProduct(UUID productId) {
-        log.info("Getting product: {}", productId);
-        return productRepository.findById(productId);
-    }
-
-    @Override
-    public ProductInfo createProduct(CreateProductCommand command) {
-        log.info("Creating new product: {} for restaurant: {}", command.name(), command.restaurantId());
-        ProductInfo newProduct = new ProductInfo(
-                UUID.randomUUID(),
-                command.name(),
-                command.price(),
-                command.stock() != null ? command.stock() : 100, // Default stock = 100
-                command.available() != null ? command.available() : true // Default available = true
-        );
-
-        // Save vào database thông qua repository
-        ProductInfo saved = productRepository.createProduct(command.restaurantId(), newProduct);
-
-        log.info("Product created successfully. ID: {}, Name: {}, Stock: {}",
-                saved.id(), saved.name(), saved.stock());
-
-        return saved;
     }
 }

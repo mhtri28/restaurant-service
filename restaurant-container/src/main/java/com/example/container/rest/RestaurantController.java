@@ -1,7 +1,6 @@
 package com.example.container.rest;
 
 
-import com.example.application.dtos.command.CreateProductCommand;
 import com.example.application.dtos.command.CreateRestaurantCommand;
 import com.example.application.dtos.command.ValidateOrderCommand;
 import com.example.application.dtos.query.ProductInfo;
@@ -15,7 +14,6 @@ import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -34,34 +32,6 @@ public class RestaurantController {
         log.info("Creating new restaurant: {}", command.name());
         Restaurant restaurant = restaurantManagementService.createRestaurant(command);
         return ResponseEntity.ok(restaurant);
-    }
-
-    @PostMapping("/products")
-    public ResponseEntity<ProductInfo> createProduct(@RequestBody CreateProductCommand command) {
-        log.info("Creating new product: {} for restaurantId: {}", command.name(), command.restaurantId());
-        ProductInfo product = productManagementService.createProduct(command);
-        return ResponseEntity.ok(product);
-    }
-
-    @GetMapping("/{restaurantId}")
-    public ResponseEntity<Restaurant> getRestaurant(@PathVariable("restaurantId") String restaurantId) {
-        return restaurantManagementService.getRestaurant(UUID.fromString(restaurantId))
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
-    }
-
-    @GetMapping("/{restaurantId}/products")
-    public ResponseEntity<List<ProductInfo>> getProducts(@PathVariable(name = "restaurantId") String restaurantId) {
-        List<ProductInfo> products = productManagementService.getProductsByRestaurant(UUID.fromString(restaurantId));
-        return ResponseEntity.ok(products);
-    }
-
-
-    @GetMapping("/products/{productId}")
-    public ResponseEntity<ProductInfo> getProduct(@PathVariable(name = "productId") UUID productId) {
-        return productManagementService.getProduct(productId)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
     }
 
     @PostMapping("/products/{productId}/increase-stock")
